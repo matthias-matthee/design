@@ -1,0 +1,44 @@
+---
+import Layout from '@matthias-matthee/atelier-ui/Layout.astro';
+import Cards from '@matthias-matthee/atelier-ui/Cards.astro';
+import { route } from '@matthias-matthee/atelier-ui/paths';
+const go = (p: string) => route('design', p, 'design');
+---
+
+<Layout
+  host="design"
+  title="Project portfolio"
+  path="/portfolio/"
+  description="Explore Matthias Matthee’s credited Rowdy Street collaboration and the atelier identity study."
+>
+  <div class="frame story-head">
+    <div class="story-title">
+      <p class="eyebrow">Design archive</p>
+      <h1>Project portfolio</h1>
+      <p class="intro">
+        Two ways into the work, through a published collaboration and the
+        material language of the studio identity.
+      </p>
+    </div>
+  </div>
+  <section class="frame band">
+    <Cards
+      items={[
+        {
+          label: 'Credited collaboration',
+          title: 'Rowdy Street',
+          text: 'Explore the published design credit and original collection.',
+          href: go('/portfolio/rowdy-street/'),
+        },
+        {
+          label: 'Material study',
+          title: 'The folded identity',
+          text: 'Cream, cognac and a visible line of stitching.',
+          src: go('/media/hero-fold.webp'),
+          alt: 'Folded atelier mark.',
+          href: go('/portfolio/atelier-identity/'),
+        },
+      ]}
+    />
+  </section>
+</Layout>
