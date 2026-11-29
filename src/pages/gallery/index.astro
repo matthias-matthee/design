@@ -1,125 +1,186 @@
 ---
 import Layout from '@matthias-matthee/atelier-ui/Layout.astro';
 import { route } from '@matthias-matthee/atelier-ui/paths';
+import archive from '../../data/photo-archive.json';
 const go = (p: string) => route('design', p, 'design');
-const works = [
-  [
-    'detail-fold.webp',
-    'Fold and edge',
-    'Fold detail from the project-supplied atelier mark.',
-  ],
-  [
-    'detail-stitch.webp',
-    'Saddle stitch',
-    'Stitch line from the supplied folded identity artwork.',
-  ],
-  [
-    'detail-rivet.webp',
-    'Single rivet',
-    'Rivet detail from the project-supplied workshop identity mark.',
-  ],
-  [
-    'detail-grain.webp',
-    'Leather grain',
-    'Surface detail from the supplied identity artwork.',
-  ],
-  [
-    'workbench-hardware.webp',
-    'Workshop hardware',
-    'Illustrative workbench study with leather, thread and rivets.',
-  ],
-  [
-    'hero-workbench-768.webp',
-    'Leather on the workbench',
-    'AI-generated material study of a sculptural leather fold.',
-  ],
-];
+const legacy = [
+  {
+    file: 'detail-fold.webp',
+    title: 'Fold and edge',
+    alt: 'Fold detail from the project-supplied atelier mark.',
+    category: 'Identity',
+    palette: 'Saddle',
+  },
+  {
+    file: 'detail-stitch.webp',
+    title: 'Saddle stitch',
+    alt: 'Stitch line from the supplied folded identity artwork.',
+    category: 'Identity',
+    palette: 'Bone',
+  },
+  {
+    file: 'detail-rivet.webp',
+    title: 'Single rivet',
+    alt: 'Rivet detail from the supplied workshop identity artwork.',
+    category: 'Identity',
+    palette: 'Brass',
+  },
+  {
+    file: 'detail-grain.webp',
+    title: 'Leather grain',
+    alt: 'Surface detail from the supplied identity artwork.',
+    category: 'Identity',
+    palette: 'Carbon',
+  },
+  {
+    file: 'workbench-hardware.webp',
+    title: 'Workshop hardware',
+    alt: 'Illustrative workbench study with leather, thread and rivets.',
+    category: 'Process',
+    palette: 'Brass',
+  },
+  {
+    file: 'hero-workbench-768.webp',
+    title: 'Leather on the workbench',
+    alt: 'AI-generated material study of a sculptural leather fold.',
+    category: 'Process',
+    palette: 'Saddle',
+  },
+].map((item) => ({ ...item, src: '/media/' + item.file, slug: item.title.toLowerCase().replaceAll(' ', '-') }));
+const photos = archive.map((item) => ({
+  ...item,
+  src: '/media/archive/' + item.file,
+}));
+const works = [...legacy, ...photos];
+const categories = [...new Set(works.map((item) => item.category))];
+const colours = [...new Set(works.map((item) => item.palette))];
 ---
 
 <Layout
   host="design"
-  title="Material gallery"
+  title="Material and photo archive"
   path="/gallery/"
-  description="A keyboard-accessible gallery of material and identity studies."
+  description="A responsive, filterable archive of Matthias Matthee studio photography, products, fashion, objects and identity details."
 >
   <div class="frame story-head">
     <div class="story-title">
-      <p class="eyebrow">Visual archive</p>
+      <p class="eyebrow">Visual archive · {works.length} studies</p>
       <h1>Material gallery</h1>
       <p class="intro">
-        Open a study to examine its surface and construction detail.
+        A studio-supplied photographic archive of leather accessories, fashion,
+        objects, furniture and the materials around them. Source marks and
+        watermarks embedded in the images are retained.
       </p>
     </div>
   </div>
-  <section class="frame band gallery-grid" aria-label="Material studies">
-    {works.map(([file, title, desc]) => (
-      <button type="button" data-caption={desc} data-title={title}>
-        <img
-          src={go('/media/' + file)}
-          alt={desc}
-          loading="lazy"
-          width="820"
-          height="550"
-        />
-        <span>{title} ↗</span>
-      </button>
-    ))}
+  <section class="frame band" aria-label="Archive filters and gallery">
+    <div class="tools">
+      <label>
+        Search the archive
+        <input id="q" type="search" placeholder="Find a piece or material" />
+      </label>
+      <label>
+        Subject
+        <select id="category">
+          <option value="">All subjects</option>
+          {categories.map((category) => <option value={category}>{category}</option>)}
+        </select>
+      </label>
+      <label>
+        Palette
+        <select id="palette">
+          <option value="">All colours</option>
+          {colours.map((colour) => <option value={colour}>{colour}</option>)}
+        </select>
+      </label>
+      <p class="status" id="matches" aria-live="polite">{works.length} photographs and studies</p>
+    </div>
+    <div class="gallery-grid" aria-label="Material studies">
+      {works.map((item) => (
+        <button
+          type="button"
+          data-src={go(item.src)}
+          data-caption={item.alt}
+          data-title={item.title}
+          data-category={item.category}
+          data-palette={item.palette}
+          data-search={[item.title, item.category, item.palette, item.alt].join(' ').toLowerCase()}
+          aria-label={'Open ' + item.title + ', ' + item.category + ', ' + item.palette}
+        >
+          <img
+            src={go(item.src)}
+            alt={item.alt}
+            loading="lazy"
+            width="820"
+            height="620"
+          />
+          <span>
+            {item.title}
+            <small>{item.category} · {item.palette}</small>
+          </span>
+        </button>
+      ))}
+    </div>
+    <p id="empty" hidden>No archive items match. Change a filter or search term.</p>
+    <p class="status" style="margin-top:1rem">
+      Photographs were supplied to the studio. Check individual permissions and
+      credit requirements before reusing images outside this archive.
+    </p>
   </section>
   <dialog aria-labelledby="study-name">
+    <button type="button" id="close" class="lightbox-close" autofocus>Close ×</button>
     <img id="large" alt="" />
     <h2 id="study-name"></h2>
     <p id="caption"></p>
     <div class="controls">
-      <button type="button" id="prev">
-        ← Previous
-      </button>
-      <button type="button" id="next">
-        Next →
-      </button>
-      <button type="button" id="close" autofocus>
-        Close
-      </button>
+      <button type="button" id="prev">← Previous</button>
+      <button type="button" id="next">Next →</button>
     </div>
   </dialog>
   <script>
-    const thumbs = [
-      ...document.querySelectorAll<HTMLButtonElement>('.gallery-grid button'),
-    ];
+    const thumbs = [...document.querySelectorAll<HTMLButtonElement>('.gallery-grid button')];
     const dialog = document.querySelector('dialog')!;
     let current = 0;
     function show(index: number) {
       current = (index + thumbs.length) % thumbs.length;
       const item = thumbs[current];
       const image = document.querySelector<HTMLImageElement>('#large')!;
-      image.src = item.querySelector('img')!.src;
+      image.src = item.dataset.src!;
       image.alt = item.dataset.caption!;
       document.querySelector('#study-name')!.textContent = item.dataset.title!;
       document.querySelector('#caption')!.textContent = item.dataset.caption!;
     }
-    thumbs.forEach((item, i) =>
-      item.addEventListener('click', () => {
-        show(i);
-        dialog.showModal();
-      }),
-    );
-    document
-      .querySelector('#prev')!
-      .addEventListener('click', () => show(current - 1));
-    document
-      .querySelector('#next')!
-      .addEventListener('click', () => show(current + 1));
-    document
-      .querySelector('#close')!
-      .addEventListener('click', () => dialog.close());
-    dialog.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        show(current + 1);
-      }
-      if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        show(current - 1);
-      }
+    thumbs.forEach((item, index) => item.addEventListener('click', () => {
+      show(index);
+      dialog.showModal();
+    }));
+    document.querySelector('#prev')!.addEventListener('click', () => show(current - 1));
+    document.querySelector('#next')!.addEventListener('click', () => show(current + 1));
+    document.querySelector('#close')!.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
     });
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') { event.preventDefault(); show(current + 1); }
+      if (event.key === 'ArrowLeft') { event.preventDefault(); show(current - 1); }
+    });
+    const search = document.querySelector<HTMLInputElement>('#q')!;
+    const category = document.querySelector<HTMLSelectElement>('#category')!;
+    const palette = document.querySelector<HTMLSelectElement>('#palette')!;
+    function filter() {
+      let count = 0;
+      for (const item of thumbs) {
+        const visible = item.dataset.search!.includes(search.value.trim().toLowerCase())
+          && (!category.value || item.dataset.category === category.value)
+          && (!palette.value || item.dataset.palette === palette.value);
+        item.hidden = !visible;
+        if (visible) count++;
+      }
+      document.querySelector('#matches')!.textContent = count + (count === 1 ? ' result' : ' results');
+      document.querySelector<HTMLElement>('#empty')!.hidden = count !== 0;
+    }
+    search.addEventListener('input', filter);
+    category.addEventListener('change', filter);
+    palette.addEventListener('change', filter);
   </script>
 </Layout>

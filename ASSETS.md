@@ -1,7 +1,7 @@
 # Matthias Matthee visual studies
 
-The atelier, rivet and runway marks are project-supplied visual identity concepts. The original icon series is included under its three original filenames. The compact favicon is an optically simplified version of the runway mark for browser use.
+The atelier, rivet and runway marks are project-supplied visual identity concepts. The compact favicon is an optically simplified version of the runway mark.
 
-The workbench image and its detail variants are AI-generated illustrative material studies prepared for this project. They depict generic leather, thread and hardware. Caption these images as illustrative material studies. Documentary case studies require approved photographs and credit lines for the relevant work.
+The workbench image and its detail variants are AI-generated illustrative material studies; caption them as illustrative. The fold, stitch, grain and rivet details are crops of the supplied identity artwork.
 
-The fold, stitch, grain and rivet details are crops of the supplied mark artwork. They may illustrate the identity materials and construction motif. Direct questions about publication and reproduction to the studio.
+The photographs in this repository were supplied by the studio. Embedded marks and photographer watermarks remain in place. Individual credits and usage permissions should be confirmed before adapting or reusing any photograph outside the studio properties. The software licence does not grant ownership of the photos or identity artwork.
