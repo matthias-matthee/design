@@ -96,7 +96,7 @@ const colours = [...new Set(works.map((item) => item.palette))];
       <p class="status" id="matches" aria-live="polite">{works.length} photographs and studies</p>
     </div>
     <div class="gallery-grid" aria-label="Material studies">
-      {works.map((item) => (
+      {works.map((item, index) => (
         <button
           type="button"
           data-src={go(item.src)}
@@ -105,7 +105,7 @@ const colours = [...new Set(works.map((item) => item.palette))];
           data-category={item.category}
           data-palette={item.palette}
           data-search={[item.title, item.category, item.palette, item.alt].join(' ').toLowerCase()}
-          aria-label={'Open ' + item.title + ', ' + item.category + ', ' + item.palette}
+          aria-labelledby={'gallery-study-' + index}
         >
           <img
             src={go(item.src)}
@@ -114,7 +114,7 @@ const colours = [...new Set(works.map((item) => item.palette))];
             width="820"
             height="620"
           />
-          <span>
+          <span id={'gallery-study-' + index}>
             {item.title}
             <small>{item.category} · {item.palette}</small>
           </span>
