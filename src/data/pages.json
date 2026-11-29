@@ -1,0 +1,156 @@
+[
+  {
+    "slug": "portfolio/rowdy-street",
+    "section": "Collaboration",
+    "title": "Rowdy Street",
+    "summary": "Rowdy credits Matthias Matthee as a collaborating designer on its inaugural Rowdy Street accessories range.",
+    "sections": [
+      {
+        "title": "Project context",
+        "text": "The collection pairs leather with waterproof canvas and draws on South African street style. Rowdy publishes the collection and its product photography."
+      },
+      {
+        "title": "Matthias’s role",
+        "text": "Rowdy names Matthias as its local design collaborator. Visit the partner publication to see the pieces and the original collection credit."
+      }
+    ],
+    "source": {
+      "label": "View the collection at Rowdy",
+      "url": "https://rowdybags.com/collections/rowdy-street"
+    },
+    "action": {
+      "label": "Commission a similar piece",
+      "host": "www",
+      "path": "/commission/?project=rowdy-street"
+    },
+    "related": [
+      {
+        "label": "Explore studio material studies",
+        "host": "design",
+        "path": "/gallery/"
+      }
+    ]
+  },
+  {
+    "slug": "portfolio/atelier-identity",
+    "section": "Identity study",
+    "title": "The folded identity",
+    "summary": "Cream and cognac turn a letterform into a study of leather surfaces, folds and stitching.",
+    "sections": [
+      {
+        "title": "Design study",
+        "text": "The supplied identity concept uses one folded form and pale stitches to draw the eye along the construction line."
+      },
+      {
+        "title": "Material references",
+        "text": "The gallery isolates the fold, grain, stitch and rivet details. Each crop refers to the identity artwork."
+      }
+    ],
+    "image": "hero-fold.webp",
+    "caption": "Project-supplied atelier identity concept.",
+    "action": {
+      "label": "Commission a similar piece",
+      "host": "www",
+      "path": "/commission/?project=atelier-identity"
+    },
+    "related": [
+      {
+        "label": "Browse the identity marks",
+        "host": "brand",
+        "path": "/marks/"
+      }
+    ]
+  },
+  {
+    "slug": "materials",
+    "section": "Material library",
+    "title": "Materials and construction",
+    "summary": "Explore how surface, edges and hardware change the character of a leather form.",
+    "sections": [
+      {
+        "title": "Leather surfaces",
+        "text": "Compare the folded identity and its detail images to see how grain and colour affect the perceived shape."
+      },
+      {
+        "title": "Fastenings",
+        "text": "A stitch draws a continuous line. A rivet places emphasis at a single point. The design gallery shows examples of each motif."
+      }
+    ],
+    "related": [
+      {
+        "label": "Leather grain",
+        "host": "design",
+        "path": "/materials/leather/"
+      },
+      {
+        "label": "Fold and seam",
+        "host": "design",
+        "path": "/process/fold-and-seam/"
+      },
+      {
+        "label": "Material gallery",
+        "host": "design",
+        "path": "/gallery/"
+      }
+    ]
+  },
+  {
+    "slug": "materials/leather",
+    "section": "Material study",
+    "title": "Leather grain",
+    "summary": "The visible grain gives each panel a different rhythm as light crosses the surface.",
+    "sections": [
+      {
+        "title": "Seeing the surface",
+        "text": "The image is a crop of an identity illustration. Read it as a guide to texture and colour, then confirm the actual leather sample when specifying a commission."
+      }
+    ],
+    "image": "detail-grain.webp",
+    "caption": "Leather-grain detail from the supplied identity artwork.",
+    "action": {
+      "label": "Explore the material studies",
+      "host": "www",
+      "path": "/catalogue/"
+    }
+  },
+  {
+    "slug": "process/fold-and-seam",
+    "section": "Process notes",
+    "title": "Fold and seam",
+    "summary": "A fold changes direction without breaking the surface. A seam shows where surfaces meet.",
+    "sections": [
+      {
+        "title": "The folded mark",
+        "text": "In the supplied study, cream and cognac faces meet along the stitched line. The shadow around the bend makes the construction readable at a glance."
+      }
+    ],
+    "image": "detail-stitch.webp",
+    "caption": "Stitch detail from the atelier mark.",
+    "related": [
+      {
+        "label": "Full folded identity study",
+        "host": "design",
+        "path": "/portfolio/atelier-identity/"
+      }
+    ]
+  },
+  {
+    "slug": "lookbooks/material-studies",
+    "section": "Lookbook",
+    "title": "Material studies lookbook",
+    "summary": "A visual introduction to folding, grain, hardware and the studio identity.",
+    "sections": [
+      {
+        "title": "Explore the sequence",
+        "text": "Use the gallery viewer to move between material studies. The captions identify the supplied mark artwork and the illustrative workbench imagery."
+      }
+    ],
+    "image": "workbench-hardware.webp",
+    "caption": "Illustrative workbench detail with leather and hardware.",
+    "action": {
+      "label": "Open the gallery",
+      "host": "design",
+      "path": "/gallery/"
+    }
+  }
+]

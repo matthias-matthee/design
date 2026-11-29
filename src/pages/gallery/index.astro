@@ -1,0 +1,125 @@
+---
+import Layout from '@matthias-matthee/atelier-ui/Layout.astro';
+import { route } from '@matthias-matthee/atelier-ui/paths';
+const go = (p: string) => route('design', p, 'design');
+const works = [
+  [
+    'detail-fold.webp',
+    'Fold and edge',
+    'Fold detail from the project-supplied atelier mark.',
+  ],
+  [
+    'detail-stitch.webp',
+    'Saddle stitch',
+    'Stitch line from the supplied folded identity artwork.',
+  ],
+  [
+    'detail-rivet.webp',
+    'Single rivet',
+    'Rivet detail from the project-supplied workshop identity mark.',
+  ],
+  [
+    'detail-grain.webp',
+    'Leather grain',
+    'Surface detail from the supplied identity artwork.',
+  ],
+  [
+    'workbench-hardware.webp',
+    'Workshop hardware',
+    'Illustrative workbench study with leather, thread and rivets.',
+  ],
+  [
+    'hero-workbench-768.webp',
+    'Leather on the workbench',
+    'AI-generated material study of a sculptural leather fold.',
+  ],
+];
+---
+
+<Layout
+  host="design"
+  title="Material gallery"
+  path="/gallery/"
+  description="A keyboard-accessible gallery of material and identity studies."
+>
+  <div class="frame story-head">
+    <div class="story-title">
+      <p class="eyebrow">Visual archive</p>
+      <h1>Material gallery</h1>
+      <p class="intro">
+        Open a study to examine its surface and construction detail.
+      </p>
+    </div>
+  </div>
+  <section class="frame band gallery-grid" aria-label="Material studies">
+    {works.map(([file, title, desc]) => (
+      <button type="button" data-caption={desc} data-title={title}>
+        <img
+          src={go('/media/' + file)}
+          alt={desc}
+          loading="lazy"
+          width="820"
+          height="550"
+        />
+        <span>{title} ↗</span>
+      </button>
+    ))}
+  </section>
+  <dialog aria-labelledby="study-name">
+    <img id="large" alt="" />
+    <h2 id="study-name"></h2>
+    <p id="caption"></p>
+    <div class="controls">
+      <button type="button" id="prev">
+        ← Previous
+      </button>
+      <button type="button" id="next">
+        Next →
+      </button>
+      <button type="button" id="close" autofocus>
+        Close
+      </button>
+    </div>
+  </dialog>
+  <script>
+    const thumbs = [
+      ...document.querySelectorAll<HTMLButtonElement>('.gallery-grid button'),
+    ];
+    const dialog = document.querySelector('dialog')!;
+    let current = 0;
+    function show(index: number) {
+      current = (index + thumbs.length) % thumbs.length;
+      const item = thumbs[current];
+      const image = document.querySelector<HTMLImageElement>('#large')!;
+      image.src = item.querySelector('img')!.src;
+      image.alt = item.dataset.caption!;
+      document.querySelector('#study-name')!.textContent = item.dataset.title!;
+      document.querySelector('#caption')!.textContent = item.dataset.caption!;
+    }
+    thumbs.forEach((item, i) =>
+      item.addEventListener('click', () => {
+        show(i);
+        dialog.showModal();
+      }),
+    );
+    document
+      .querySelector('#prev')!
+      .addEventListener('click', () => show(current - 1));
+    document
+      .querySelector('#next')!
+      .addEventListener('click', () => show(current + 1));
+    document
+      .querySelector('#close')!
+      .addEventListener('click', () => dialog.close());
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        show(current + 1);
+      }
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        show(current - 1);
+      }
+    });
+  </script>
+</Layout>

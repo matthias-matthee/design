@@ -1,0 +1,19 @@
+{
+  "name": "matthias-matthee-design",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/finish-build.mjs",
+    "preview": "astro preview",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@matthias-matthee/atelier-ui": "file:vendor/atelier-ui-1.0.0.tgz",
+    "astro": "7.4.13"
+  }
+}
